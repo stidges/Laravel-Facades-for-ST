@@ -36,7 +36,11 @@ facades = {
 }
 
 def _open_facade_file(window, file):
-    root_folder = window.folders()[0] + "/"
+    folders = window.folders()
+    if not folders:
+        sublime.status_message("Open a Laravel project folder to find facades.")
+        return
+    root_folder = folders[0]
     laravel_root = "vendor/laravel/framework/src/Illuminate/"
     path = os.path.join(root_folder, laravel_root, file)
 
